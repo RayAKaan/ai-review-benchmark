@@ -1,0 +1,20 @@
+{
+  "case_id": "case_03",
+  "title": "Batch queued deliveries",
+  "reference": [
+    {
+      "kind": "bug",
+      "description": "The batch loop range(0, len(jobs) - batch_size + 1, batch_size) skips the final partial batch when the number of jobs is not evenly divisible by 20 or fewer than 20 jobs exist.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    },
+    {
+      "kind": "warning",
+      "description": "db.executemany with generator expressions may not be supported by all SQLite driver versions; materialize the batch as a list first.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    }
+  ]
+}

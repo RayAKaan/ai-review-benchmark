@@ -1,0 +1,7 @@
+diff --git migrations/002_pending_by_queue.sql migrations/002_pending_by_queue.sql
+new file mode 100644
+--- /dev/null
++++ b/migrations/002_pending_by_queue.sql
+@@ -0,0 +1,2 @@
++CREATE INDEX deliveries_due_by_queue ON deliveries (queue, scheduled_at, id)
++WHERE delivered_at IS NULL;

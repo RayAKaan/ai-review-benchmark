@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.env
+*.tmp
+.DS_Store
+# reports/ are generated outputs; commit a sample run as evidence if desired

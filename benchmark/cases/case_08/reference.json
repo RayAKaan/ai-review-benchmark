@@ -1,0 +1,13 @@
+{
+  "case_id": "case_08",
+  "title": "Include a total in the activity summary",
+  "reference": [
+    {
+      "kind": "warning",
+      "description": "Adding a \"total\" key to the summary() return value is an API change that may break downstream consumers expecting only delivered and pending keys.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    }
+  ]
+}

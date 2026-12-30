@@ -1,0 +1,13 @@
+{
+  "case_id": "case_05",
+  "title": "Increase export batch size",
+  "reference": [
+    {
+      "kind": "warning",
+      "description": "Doubling the export batch size from 25 to 50 increases memory usage per archive request and may cause timeouts on very large datasets.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    }
+  ]
+}

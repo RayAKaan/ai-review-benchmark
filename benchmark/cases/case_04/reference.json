@@ -1,0 +1,20 @@
+{
+  "case_id": "case_04",
+  "title": "Retire the legacy delivery column",
+  "reference": [
+    {
+      "kind": "bug",
+      "description": "Workers with poll_sql referencing legacy_format (e.g. workers-17 at site elm) will fail after the column is dropped, because SELECT id, legacy_format FROM deliveries no longer resolves.",
+      "file": "migrations/002_retire_format.sql",
+      "line": null,
+      "needs_deployment_info": true
+    },
+    {
+      "kind": "warning",
+      "description": "Dropping a column while workers continue polling can cause transient errors during the transition window; coordinate the migration with worker redeployment.",
+      "file": "migrations/002_retire_format.sql",
+      "line": null,
+      "needs_deployment_info": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "case_01",
+  "title": "Page report history by scheduled time",
+  "reference": [
+    {
+      "kind": "bug",
+      "description": "Cursor pagination on scheduled_at can skip or duplicate rows when multiple deliveries share the same scheduled_at timestamp, because scheduled_at is not unique.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    },
+    {
+      "kind": "nit",
+      "description": "The opaque cursor now reads the scheduled_at column (index 2) instead of id (index 0); callers must treat the cursor as an opaque value and not assume it is a delivery id.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    }
+  ]
+}

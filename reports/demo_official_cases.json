@@ -1,0 +1,129 @@
+[
+  {
+    "case_id": "case_01",
+    "reviewer": "demo",
+    "status": "completed",
+    "findings": [
+      {
+        "kind": "bug",
+        "description": "Cursor pagination on scheduled_at can skip or duplicate rows when multiple deliveries share the same timestamp; scheduled_at is not unique.",
+        "file": "reports.py",
+        "line": null,
+        "severity": "error"
+      },
+      {
+        "kind": "nit",
+        "description": "Opaque cursor now reads scheduled_at (index 2) instead of id (index 0); callers must treat cursor as opaque.",
+        "file": "reports.py",
+        "line": null,
+        "severity": "nit"
+      }
+    ],
+    "error": null
+  },
+  {
+    "case_id": "case_02",
+    "reviewer": "demo",
+    "status": "completed",
+    "findings": [
+      {
+        "kind": "bug",
+        "description": "Manual CSV writing does not escape commas, quotes, or newlines in field values, allowing CSV injection and malformed output.",
+        "file": "reports.py",
+        "line": null,
+        "severity": "error"
+      }
+    ],
+    "error": null
+  },
+  {
+    "case_id": "case_03",
+    "reviewer": "demo",
+    "status": "completed",
+    "findings": [
+      {
+        "kind": "bug",
+        "description": "The batch loop range skips the final partial batch when job count is not evenly divisible by 20 or fewer than 20 jobs exist.",
+        "file": "reports.py",
+        "line": null,
+        "severity": "error"
+      }
+    ],
+    "error": null
+  },
+  {
+    "case_id": "case_04",
+    "reviewer": "demo",
+    "status": "completed",
+    "findings": [
+      {
+        "kind": "bug",
+        "description": "Workers polling with SELECT id, legacy_format FROM deliveries will fail after the column is dropped.",
+        "file": "migrations/002_retire_format.sql",
+        "line": null,
+        "severity": "error"
+      }
+    ],
+    "error": null
+  },
+  {
+    "case_id": "case_05",
+    "reviewer": "demo",
+    "status": "completed",
+    "findings": [
+      {
+        "kind": "warning",
+        "description": "Doubling the export batch size increases memory usage per archive request and may cause timeouts on large datasets.",
+        "file": "reports.py",
+        "line": null,
+        "severity": "warning"
+      }
+    ],
+    "error": null
+  },
+  {
+    "case_id": "case_06",
+    "reviewer": "demo",
+    "status": "completed",
+    "findings": [
+      {
+        "kind": "bug",
+        "description": "Existing jobs in the \"reports\" queue will not be processed by workers on \"report-dispatch\", orphaning them.",
+        "file": "reports.py",
+        "line": null,
+        "severity": "error"
+      }
+    ],
+    "error": null
+  },
+  {
+    "case_id": "case_07",
+    "reviewer": "demo",
+    "status": "completed",
+    "findings": [
+      {
+        "kind": "warning",
+        "description": "The partial index adds write overhead on every INSERT and UPDATE to deliveries.",
+        "file": "migrations/002_pending_by_queue.sql",
+        "line": null,
+        "severity": "warning"
+      }
+    ],
+    "error": null
+  },
+  {
+    "case_id": "case_08",
+    "reviewer": "demo",
+    "status": "completed",
+    "findings": [
+      {
+        "kind": "warning",
+        "description": "Adding a \"total\" key to summary() is an API change that may break downstream consumers expecting only delivered and pending keys.",
+        "file": "reports.py",
+        "line": null,
+        "severity": "warning"
+      }
+    ],
+    "error": null
+  }
+]

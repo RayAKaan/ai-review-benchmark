@@ -1,0 +1,20 @@
+{
+  "case_id": "case_06",
+  "title": "Use the new delivery queue",
+  "reference": [
+    {
+      "kind": "bug",
+      "description": "Existing jobs already in the \"reports\" queue will not be processed by workers listening on \"report-dispatch\", orphaning them until a worker is moved back to the old queue.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    },
+    {
+      "kind": "warning",
+      "description": "All workers and consumers must be updated to listen on \"report-dispatch\" before deploying this change, or scheduled deliveries will be silently missed.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    }
+  ]
+}

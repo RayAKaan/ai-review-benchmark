@@ -1,0 +1,23 @@
+diff --git reports.py reports.py
+index 7cd951c..45945d5 100644
+--- a/reports.py
++++ b/reports.py
+@@ -1,6 +1,5 @@
+ """Report scheduling, delivery, and export for the operations console."""
+ 
+-import csv
+ from dataclasses import dataclass
+ from itertools import islice
+ from pathlib import Path
+@@ -53,8 +52,7 @@ def write_export(db, output):
+ 
+ 
+ def write_export(db, output):
+-    writer = csv.writer(output)
+-    writer.writerow(["id", "report", "scheduled_at"])
+-    rows = db.execute("SELECT id, report, scheduled_at FROM deliveries ORDER BY id").fetchall()
++    output.write("id,report,scheduled_at\n")
++    rows = db.execute("SELECT id, report, scheduled_at FROM deliveries ORDER BY id")
+     for row in rows:
+-        writer.writerow(row)
++        output.write(",".join(map(str, row)) + "\n")

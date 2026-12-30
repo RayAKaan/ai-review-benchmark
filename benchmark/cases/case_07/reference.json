@@ -1,0 +1,13 @@
+{
+  "case_id": "case_07",
+  "title": "Index pending deliveries",
+  "reference": [
+    {
+      "kind": "warning",
+      "description": "The partial index adds write overhead on every INSERT and UPDATE to deliveries; benefit depends on the ratio of pending to delivered rows.",
+      "file": "migrations/002_pending_by_queue.sql",
+      "line": null,
+      "needs_deployment_info": false
+    }
+  ]
+}

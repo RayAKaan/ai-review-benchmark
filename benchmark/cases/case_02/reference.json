@@ -1,0 +1,20 @@
+{
+  "case_id": "case_02",
+  "title": "Stream the report export",
+  "reference": [
+    {
+      "kind": "bug",
+      "description": "Manual CSV writing does not escape commas, quotes, or newlines in report names or other fields, allowing CSV injection and malformed output.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    },
+    {
+      "kind": "warning",
+      "description": "Writing one row at a time without buffering may be slower for large exports than the csv.writer approach.",
+      "file": "reports.py",
+      "line": null,
+      "needs_deployment_info": false
+    }
+  ]
+}

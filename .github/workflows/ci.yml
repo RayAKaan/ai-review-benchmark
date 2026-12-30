@@ -1,0 +1,39 @@
+name: AI Review Benchmark CI
+
+on:
+  push:
+    branches: [main, feature/ai-review-benchmark]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Run test suite
+        run: python -m pytest tests/ -v
+
+      - name: Run demo benchmark
+        run: python run_benchmark.py run --reviewer demo --cases case_01 case_02 case_03 case_04 case_05 case_06 case_07 case_08 --out reports/ci_demo_run.json
+
+      - name: Generate benchmark report
+        run: python run_benchmark.py report --in reports/ci_demo_run.json
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: reports/ci_demo_run.json
